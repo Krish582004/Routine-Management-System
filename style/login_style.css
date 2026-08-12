@@ -1,0 +1,183 @@
+/* ==========================================================================
+   Dashboard-Aligned Styling for Routine Management Login
+   ========================================================================== */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Corporate Color Palette (Aligned with Dashboard) */
+  --bg-body: #f1f5f9;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;
+
+  /* Deep Navy Primary */
+  --primary-color: #0f395e;
+  --primary-hover: #174b7a;
+  --primary-light: #f8fafc;
+
+  /* Form specific colors */
+  --input-focus: #bae6fd;
+  --error-color: #991b1b;
+  --error-bg: #fef2f2;
+  --error-border: #fca5a5;
+
+  /* Sharper, more formal corners */
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+
+/* Header Styling */
+.login-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 2.25rem;
+  color: var(--primary-color);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.login-subtitle {
+  color: var(--text-muted);
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Card Container */
+.card {
+  background: var(--card-bg);
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  box-sizing: border-box;
+  border: 1px solid var(--border-color);
+}
+
+.card h2 {
+  margin: 0 0 1.75rem 0;
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--text-main);
+  font-weight: 600;
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 12px;
+}
+
+/* Form Inputs */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: var(--text-main);
+  font-size: 0.875rem;
+}
+
+input[type="text"],
+input[type="password"] {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  box-sizing: border-box;
+  background-color: var(--primary-light);
+  color: var(--text-main);
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px var(--input-focus);
+  background-color: var(--card-bg);
+}
+
+/* Button Styling */
+button {
+  width: 100%;
+  padding: 0.875rem;
+  margin-top: 1rem;
+  background-color: var(--primary-color);
+  color: #ffffff;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease;
+}
+
+button:hover {
+  background-color: var(--primary-hover);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+/* Alert/Error Messaging */
+.error {
+  background-color: var(--error-bg);
+  color: var(--error-color);
+  padding: 0.875rem;
+  border-radius: var(--radius-md);
+  margin-bottom: 1.5rem;
+  font-size: 0.875rem;
+  text-align: center;
+  border: 1px solid var(--error-border);
+  font-weight: 500;
+}
+
+/* Footer Note */
+.note {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 2rem;
+  text-align: center;
+  line-height: 1.5;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+code {
+  background-color: var(--bg-body);
+  padding: 0.2rem 0.4rem;
+  border-radius: var(--radius-md);
+  font-family: monospace;
+  font-size: 0.75rem;
+  border: 1px solid var(--border-color);
+}

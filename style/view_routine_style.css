@@ -1,0 +1,273 @@
+/* ==========================================================================
+   Routine Grid & Print Styling
+   ========================================================================== */
+
+/* Layout Extensions */
+.container-fluid {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  box-sizing: border-box;
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  align-items: flex-end;
+}
+
+.filter-actions {
+  margin-bottom: 2px; /* Aligns button with inputs visually */
+}
+
+.flex-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 16px;
+  margin-bottom: 20px;
+}
+
+.btn-secondary {
+  padding: 10px 16px;
+  background-color: #ffffff;
+  color: var(--text-main);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background-color: var(--primary-light);
+  border-color: var(--primary-color);
+}
+
+.empty-state {
+  text-align: center;
+  padding: 40px;
+  background-color: var(--primary-light);
+  border: 1px dashed var(--border-color);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+/* Routine Table Grid */
+.routine-card {
+  padding: 24px;
+}
+
+.grid-scroll {
+  overflow-x: auto;
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+}
+
+.grid-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  min-width: 1200px;
+}
+
+.grid-table th,
+.grid-table td {
+  border: 1px solid var(--border-color);
+  padding: 8px;
+  vertical-align: top;
+}
+
+.grid-table thead th {
+  background-color: #f8fafc;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 12px;
+  text-align: center;
+}
+
+.grid-table th.col-day {
+  width: 100px;
+}
+
+.grid-table th.row-day {
+  background-color: #f8fafc;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* Slot Styling inside Cells */
+.slot {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-left: 3px solid var(--primary-color);
+  border-radius: 4px;
+  padding: 8px;
+  margin-bottom: 6px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+.slot:last-child {
+  margin-bottom: 0;
+}
+
+.slot-course {
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--text-main);
+  margin-bottom: 4px;
+  line-height: 1.2;
+}
+
+.slot-meta {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.slot-teacher {
+  font-size: 0.8rem;
+  color: var(--primary-hover);
+  font-weight: 500;
+  margin-top: 4px;
+}
+
+.slot-ay {
+  font-size: 0.75rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.slot-empty {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  color: #cbd5e1;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 1.5rem;
+}
+
+/* Pill Outlines */
+.pill.outline {
+  background-color: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+/* ==========================================================================
+   Print Media Query
+   ========================================================================== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #fff;
+    margin: 0;
+    padding: 0;
+  }
+
+  /* Hide UI elements unnecessary for a printed report */
+  .no-print,
+  .app-topbar {
+    display: none !important;
+  }
+
+  .container-fluid {
+    padding: 0;
+    max-width: none;
+  }
+
+  .card {
+    box-shadow: none;
+    border: none;
+    padding: 0;
+  }
+
+  .flex-header {
+    border-bottom: 2px solid #000;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+  }
+
+  .flex-header h3 {
+    color: #000 !important;
+    font-size: 14pt;
+  }
+
+  .flex-header p {
+    color: #333 !important;
+  }
+
+  /* Table Print Logic */
+  .grid-scroll {
+    overflow: visible;
+    border: none;
+  }
+
+  .grid-table {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .grid-table th,
+  .grid-table td {
+    border: 1pt solid #000;
+    padding: 4pt;
+    font-size: 9pt;
+  }
+
+  .grid-table thead th,
+  .grid-table th.row-day {
+    background-color: #f0f0f0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    color: #000;
+  }
+
+  .slot {
+    border: 1pt solid #aaa;
+    border-left: 2pt solid #000;
+    box-shadow: none;
+    padding: 4pt;
+    margin-bottom: 4pt;
+    page-break-inside: avoid;
+  }
+
+  .slot-course {
+    font-size: 9pt;
+    color: #000;
+  }
+
+  .slot-meta,
+  .slot-teacher,
+  .slot-ay {
+    font-size: 8pt;
+    color: #333;
+  }
+
+  .slot-empty {
+    padding: 10pt 0;
+  }
+
+  /* Dynamic Print Targets */
+  body[data-print-target="dept-routine"] #personal-routine {
+    display: none !important;
+  }
+  body[data-print-target="personal-routine"] #dept-routine {
+    display: none !important;
+  }
+}

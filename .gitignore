@@ -1,0 +1,29 @@
+/.vscode/
+.idea/
+vendor/
+node_modules/
+.env
+*.log
+*.sqlite
+# Ignore all SQL files except the canonical schema file
+*.sql
+!routine_schema.sql
+/uploads/
+# OS files
+ehthumbs.db
+Icon?
+
+# Ignore debug files
+*debug*
+
+/.DS_Store
+Thumbs.db
+/.history/
+/.sass-cache/
+
+# Composer
+/vendor/
+
+# OS files
+ehthumbs.db
+Icon?

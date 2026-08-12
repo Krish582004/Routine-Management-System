@@ -1,0 +1,188 @@
+/* --- Base Variables & Setup --- */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+:root {
+  /* Corporate Color Palette */
+  --bg-body: #f1f5f9;
+  --text-main: #1e293b;
+  --text-muted: #475569;
+  --card-bg: #ffffff;
+  --border-color: #cbd5e1;
+
+  /* Deep Navy Primary */
+  --primary-color: #0f395e;
+  --primary-hover: #174b7a;
+  --primary-light: #f8fafc;
+
+  /* Neutral Pill */
+  --pill-bg: #e2e8f0;
+  --pill-text: #0f172a;
+
+  /* Sharper, more formal corners */
+  --radius-md: 4px;
+  --radius-lg: 6px;
+}
+
+body {
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  background-color: var(--bg-body);
+  color: var(--text-main);
+  margin: 0;
+  padding: 0;
+  line-height: 1.5;
+}
+
+/* --- Layout --- */
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+/* --- Header Section --- */
+.dashboard-header {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-titles {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  background-color: var(--pill-bg);
+  color: var(--pill-text);
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem;
+  font-weight: 600;
+  border: 1px solid #cbd5e1;
+}
+
+.meta {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.meta strong {
+  color: var(--text-main);
+}
+
+/* --- Grid System --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+/* --- Cards --- */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.2s ease;
+}
+
+.card:hover {
+  /* Only shadow changes, zero translation/movement */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+  margin: 0 0 16px 0;
+  font-size: 1.15rem;
+  color: var(--text-main);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 12px;
+}
+
+.card p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.scope-warning {
+  background-color: #fef2f2;
+  color: #991b1b;
+  padding: 8px 12px;
+  border-radius: var(--radius-md);
+  font-size: 0.85rem !important;
+  font-weight: 500;
+  border: 1px solid #fca5a5;
+}
+
+/* --- Action Links inside Cards --- */
+.action-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+}
+
+.action-list a {
+  display: block;
+  padding: 10px 14px;
+  background-color: var(--primary-light);
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.action-list a:hover {
+  background-color: #e2e8f0;
+  border-color: #cbd5e1;
+}
+
+/* --- Highlighted Primary Buttons --- */
+.action-list a.btn-primary {
+  background-color: var(--primary-color);
+  color: #ffffff;
+  text-align: center;
+}
+
+.action-list a.btn-primary:hover {
+  background-color: var(--primary-hover);
+  border-color: transparent;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .container {
+    padding: 20px 16px;
+  }
+  .header-titles {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+}
